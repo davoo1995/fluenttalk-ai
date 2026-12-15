@@ -1,0 +1,17 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: gof-fluenttalk-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: gofroot
+      MYSQL_DATABASE: fluenttalk_ai
+      MYSQL_USER: gof
+      MYSQL_PASSWORD: gof
+    ports:
+      - "3310:3306"
+    volumes:
+      - gof_fluenttalk_data:/var/lib/mysql
+
+volumes:
+  gof_fluenttalk_data:
